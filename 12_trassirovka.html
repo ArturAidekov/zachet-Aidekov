@@ -20,7 +20,7 @@
 </nav>
     <h1>Глава 12. Сквозная трассировка</h1>
     
-    <table>
+       <table>
         <tr>
             <th>US</th>
             <th>Правило ТЗ (BR)</th>
@@ -35,14 +35,14 @@
             <td>REQUEST, WASTE</td>
             <td>POST /api/v1/requests</td>
             <td>TC-01...TC-10</td>
-            <td>NFR-01 (отклик 500мс)</td>
+            <td>NFR-01</td>
         </tr>
         <tr>
             <td>US-02</td>
             <td>BR-02</td>
             <td>REQUEST, VEHICLE, DRIVER</td>
             <td>PATCH /api/v1/requests/{id}/assign</td>
-            <td>Не требуются (нет спец. правил)</td>
+            <td>Интеграционные тесты</td>
             <td>NFR-01</td>
         </tr>
         <tr>
@@ -51,22 +51,22 @@
             <td>REQUEST, TRACKING_LOG</td>
             <td>GET /api/v1/routes</td>
             <td>Интеграционные тесты (GIS)</td>
-            <td>NFR-02 (SLA 99.5%)</td>
+            <td>NFR-02</td>
         </tr>
         <tr>
             <td>US-04</td>
             <td>-</td>
             <td>REQUEST, DOCUMENT</td>
-            <td>POST /api/v1/documents</td>
-            <td>TC-04 (граничное значение веса)</td>
-            <td>NFR-05 (хранение 3 года)</td>
+            <td>POST /api/v1/sync</td>
+            <td>TC-04 (сканирование QR)</td>
+            <td>NFR-07 (Офлайн)</td>
         </tr>
         <tr>
             <td>US-05</td>
             <td>-</td>
             <td>REQUEST</td>
             <td>PATCH /api/v1/requests/{id}/complete</td>
-            <td>Не требуются (нет спец. правил)</td>
+            <td>Не требуются</td>
             <td>NFR-02</td>
         </tr>
         <tr>
@@ -75,7 +75,7 @@
             <td>Все сущности</td>
             <td>GET /api/v1/audit/{id}</td>
             <td>Тесты безопасности (RBAC)</td>
-            <td>NFR-03 (Безопасность)</td>
+            <td>NFR-03</td>
         </tr>
         <tr>
             <td>US-07</td>
@@ -91,8 +91,11 @@
             <td>TRACKING_LOG</td>
             <td>GET /api/v1/alerts</td>
             <td>Нагрузочные тесты</td>
-            <td>NFR-04 (1000 водителей)</td>
+            <td>NFR-04</td>
         </tr>
     </table>
+
+    <h3>Пояснение к таблице (Трассировка)</h3>
+    <p>Прочерк (<strong>-</strong>) в колонке «Правило ТЗ» означает, что для данной пользовательской истории в выбранном фрагменте ТЗ (Глава 05) не выделено отдельное бизнес-правило. Логика работы этой истории регулируется общими нефункциональными требованиями (NFR) и стандартными сценариями, описанными в Главах 02 и 04.</p>
 </body>
 </html>
