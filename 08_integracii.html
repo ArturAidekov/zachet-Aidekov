@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>08. Интеграции</title><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+    <nav><a href="index.html">← На главную</a></nav>
+    <h1>Глава 08. Интеграции и API</h1>
+    
+    <h2>Таблица операций API</h2>
+    <table>
+        <tr><th>Метод</th><th>Путь</th><th>Передаем</th><th>Получаем</th><th>Ошибки</th></tr>
+        <tr><td>POST</td><td>/api/v1/requests</td><td>JSON (FKKO, вес, адрес, дата)</td><td>ID заявки</td><td>400 (Ошибка валидации)</td></tr>
+        <tr><td>GET</td><td>/api/v1/requests/{id}</td><td>ID в URL</td><td>Статус, данные</td><td>404 (Не найдено)</td></tr>
+        <tr><td>PATCH</td><td>/api/v1/requests/{id}/assign</td><td>ID водителя, ID машины</td><td>200 OK</td><td>409 (Машина занята)</td></tr>
+        <tr><td>POST</td><td>/api/v1/documents</td><td>Файл, ID заявки</td><td>URL документа</td><td>413 (Файл слишком большой)</td></tr>
+    </table>
+
+    <h2>Внешняя интеграция: ФГИС ОПВК (Гос. система)</h2>
+    <p><strong>Тип:</strong> Асинхронная. Используется очередь сообщений (RabbitMQ).</p>
+    <p><strong>Почему:</strong> Государственные сервисы часто работают с перебоями и имеют низкую скорость ответа. Асинхронный обмен позволяет пользователям не ждать ответа.</p>
+    <p><strong>При недоступности:</strong> Данные копятся в очереди. Как только сервис оживает, данные выгружаются автоматически. Пользователь видит статус "Ожидает отправки в госорганы".</p>
+</body>
+</html>
