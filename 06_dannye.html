@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>06. Данные</title><link rel="stylesheet" href="assets/style.css">
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+    <nav><a href="index.html">← На главную</a></nav>
+    <h1>Глава 06. Данные</h1>
+    
+    <h2>ER-модель</h2>
+    <pre class="mermaid">
+    erDiagram
+        ENTERPRISE ||--o{ REQUEST : creates
+        REQUEST ||--|| WASTE : contains
+        REQUEST ||--o{ DOCUMENT : has
+        REQUEST }o--|| VEHICLE : assigned_to
+        VEHICLE ||--|| DRIVER : driven_by
+        REQUEST ||--o{ TRACKING_LOG : generates
+        ENTERPRISE {
+            int id PK
+            string name
+            string inn
+        }
+        REQUEST {
+            int id PK
+            int enterprise_id FK
+            int vehicle_id FK
+            string status
+        }
+        WASTE {
+            int id PK
+            int request_id FK
+            string fkko_code
+            float weight
+        }
+        VEHICLE {
+            int id PK
+            string plate_number
+        }
+        DRIVER {
+            int id PK
+            string full_name
+            string license_number
+        }
+        DOCUMENT {
+            int id PK
+            int request_id FK
+            string type
+            string url
+        }
+        TRACKING_LOG {
+            int id PK
+            int request_id FK
+            float lat
+            float lon
+            datetime timestamp
+        }
+    </pre>
+
+    <h2>Что хранится не в реляционной БД и почему</h2>
+    <p><strong>Фотографии накладных и сканы:</strong> хранятся в объектном хранилище (S3/MinIO), так как это большие бинарные файлы (BLOB), которые неэффективно хранить в реляционной БД.</p>
+    <p><strong>GPS-треки:</strong> могут храниться в NoSQL (например, MongoDB) или Time-Series БД из-за высокой скорости записи и большого объема данных.</p>
+
+    <h2>Персональные данные (ПДн)</h2>
+    <p>В таблице <code>DRIVER</code> хранятся ФИО и номер водительского удостоверения. В таблице <code>ENTERPRISE</code> — ИНН и название (могут быть связаны с физлицами ИП).</p>
+</body>
+</html>
