@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><title>07. Архитектура</title><link rel="stylesheet" href="assets/style.css">
+<script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs'; mermaid.initialize({startOnLoad:true});</script>
+</head>
+<body>
+    <nav><a href="index.html">← На главную</a></nav>
+    <h1>Глава 07. Архитектура</h1>
+    
+    <h2>Схема компонентов</h2>
+    <pre class="mermaid">
+    graph TD
+        Client[Web-клиент Эколога/Диспетчера]
+        Mobile[Мобильное приложение Водителя]
+        API[API Gateway / Backend]
+        DB[(PostgreSQL)]
+        S3[(S3 Object Storage)]
+        GIS[Внешний GIS-сервис]
+        
+        Client --> API
+        Mobile --> API
+        API --> DB
+        API --> S3
+        API --> GIS
+    </pre>
+
+    <h2>Разбор отказов внешних компонентов</h2>
+    <ul>
+        <li><strong>Падение GIS-сервиса:</strong> Карта в приложении водителя не отображается, но координаты продолжают записываться в БД. Диспетчер видит последнюю известную точку.</li>
+        <li><strong>Недоступность S3:</strong> Водитель не может загрузить фото накладной. Приложение сохраняет фото локально и отправляет в фоне (retry).</li>
+    </ul>
+</body>
+</html>
