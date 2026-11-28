@@ -1,0 +1,9 @@
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
+nav { background: #f4f4f4; padding: 10px; margin-bottom: 20px; border-radius: 5px; }
+nav a { margin-right: 15px; text-decoration: none; color: #0066cc; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+th { background-color: #f2f2f2; }
+.alert { background-color: #fff3cd; border-left: 5px solid #ffecb5; padding: 15px; margin-bottom: 20px; }
+pre { background: #f8f9fa; padding: 10px; border-radius: 5px; overflow-x: auto; }
